@@ -495,6 +495,7 @@ enum class LyricsProvider {
     AUTO,
     USER,
     LYPRIO,
+    LIMUSIC,
     BETTERLYRICS,
     LRCRED,
     UNISON,
@@ -510,7 +511,7 @@ enum class LyricsProvider {
         val alwaysLastFallbacks: List<LyricsProvider> = listOf(YOUTUBESUBTITLE, YOUTUBE)
 
         val userConfigurable: List<LyricsProvider> =
-            listOf(LYPRIO, BETTERLYRICS, LRCRED, UNISON, LRCLIB, KUGOU, PAXSENIX)
+            listOf(LIMUSIC, LYPRIO, BETTERLYRICS, LRCRED, UNISON, LRCLIB, KUGOU, PAXSENIX)
 
         private val legacyDefaultUserOrders =
             listOf(
@@ -528,6 +529,7 @@ enum class LyricsProvider {
             return when (t) {
                 "User" -> USER
                 "Lyprio" -> LYPRIO
+                "LiMusic", "Limusic" -> LIMUSIC
                 "BetterLyrics" -> BETTERLYRICS
                 "lrc.red" -> LRCRED
                 "Unison" -> UNISON

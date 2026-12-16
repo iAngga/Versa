@@ -46,6 +46,7 @@ class LyricsClient(
     private val lrcLibProvider = LrcLibLyricsProvider(httpClient)
     private val lrcredLyricsProvider = LrcredLyricsProvider(httpClient)
     private val simpMusicProvider = SimpMusicLyricsProvider(httpClient)
+    private val limusicProvider = LimusicLyricsProvider(httpClient)
     private val kuGouLyricsProvider = KuGouLyricsProvider(httpClient)
     private val paxsenixLyricsProvider = PaxsenixLyricsProvider(httpClient)
     private val youtubeLyricsProvider = YouTubeLyricsProvider(youtubeLyricsApi)
@@ -82,6 +83,12 @@ class LyricsClient(
             LyricsProvider.LYPRIO -> {
                 val lyprio = checkNotNull(lyprioLyricsProvider) { "Lyprio is not configured" }
                 lyprio.getLyrics(title, artist, duration, album, videoId)
+            }
+
+            LyricsProvider.LIMUSIC -> {
+                result("LiMusic") {
+                    videoId?.let { limusicProvider.getLyrics(it, title, artist, duration) }
+                }
             }
 
             LyricsProvider.BETTERLYRICS -> {

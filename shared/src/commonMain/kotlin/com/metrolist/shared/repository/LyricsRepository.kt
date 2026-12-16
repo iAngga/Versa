@@ -71,7 +71,7 @@ import com.metrolist.shared.model.LyricsWithProvider as LyricsWithProviderModel
 internal const val LYRICS_PREVIEW_VIDEO_ID = "dQw4w9WgXcQ"
 internal const val LYRICS_PREVIEW_DURATION_MS = 213_000L
 private val VIDEO_SPECIFIC_LYRICS_PROVIDERS =
-    listOf(LyricsProvider.YOUTUBESUBTITLE, LyricsProvider.YOUTUBE, LyricsProvider.SIMPMUSIC)
+    listOf(LyricsProvider.LIMUSIC, LyricsProvider.YOUTUBESUBTITLE, LyricsProvider.YOUTUBE, LyricsProvider.SIMPMUSIC)
 
 // Keep saved lyrics from retired providers available offline.
 private fun isRetiredLyricsProvider(provider: String): Boolean =
@@ -91,6 +91,8 @@ private fun providerPriority(
         .indexOf(
             if (provider == "YouTube Subtitle") {
                 LyricsProvider.YOUTUBESUBTITLE
+            } else if (provider == "LiMusic") {
+                LyricsProvider.LIMUSIC
             } else {
                 LyricsProvider.parseTokenFromSettings(provider.substringBefore('/'))
             },
@@ -325,7 +327,7 @@ class LyricsRepository(
     ): LyricsWithProviderModel? =
         cachedLyricsResult(
             databaseDao?.cachedLyrics(videoId),
-            preferredProviders + if (isVideoContext) listOf(LyricsProvider.SIMPMUSIC) else emptyList(),
+            preferredProviders + if (isVideoContext) listOf(LyricsProvider.LIMUSIC, LyricsProvider.SIMPMUSIC) else emptyList(),
         )
 
     private fun cachedLyricsResult(
@@ -365,7 +367,7 @@ class LyricsRepository(
         val preferWordSynced = Settings.shared.preferWordSyncedLyrics
         val preferredTiming = if (preferWordSynced) LyricsTimingKind.WORD_SYNCED else LyricsTimingKind.LINE_SYNCED
         val providers =
-            (preferredProviders + if (isVideoContext) listOf(LyricsProvider.SIMPMUSIC) else emptyList())
+            (preferredProviders + if (isVideoContext) listOf(LyricsProvider.LIMUSIC, LyricsProvider.SIMPMUSIC) else emptyList())
                 .filter { it != LyricsProvider.AUTO }
                 .distinct()
         val lookupKey =
@@ -729,7 +731,7 @@ class LyricsRepository(
         onLyricsAvailable: suspend (LyricsWithProviderModel) -> Unit = {},
     ): LyricsWithProviderModel? {
         getUserLyrics(videoId)?.let { return LyricsWithProviderModel(it, USER_LYRICS_PROVIDER, isUserSelected = true) }
-        val providers = (configuredLyricsProviders() + LyricsProvider.SIMPMUSIC).filter { it in VIDEO_SPECIFIC_LYRICS_PROVIDERS }
+        val providers = (configuredLyricsProviders() + listOf(LyricsProvider.LIMUSIC, LyricsProvider.SIMPMUSIC)).filter { it in VIDEO_SPECIFIC_LYRICS_PROVIDERS }
         val cached =
             databaseDao
                 ?.cachedLyrics(videoId)
