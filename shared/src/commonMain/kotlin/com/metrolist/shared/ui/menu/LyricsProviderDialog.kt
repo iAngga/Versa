@@ -43,6 +43,7 @@ import androidx.compose.ui.window.DialogProperties
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.brand_better_lyrics
 import com.metrolist.shared.generated.resources.brand_kugou
+import com.metrolist.shared.generated.resources.brand_limusic
 import com.metrolist.shared.generated.resources.brand_lrclib
 import com.metrolist.shared.generated.resources.brand_lrcred
 import com.metrolist.shared.generated.resources.brand_lyprio
