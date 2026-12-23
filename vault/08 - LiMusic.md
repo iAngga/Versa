@@ -5,3 +5,13 @@ Versi 2.1.3 menambahkan `LyricsProvider.LIMUSIC`, integrasi baca saja ke `https:
 Validasi ID video tepat 11 karakter; timeout 2 detik; respons dibatasi 2 MiB. Memetakan lirik, timing baris/kata, vokal, terjemahan, romanisasi dan author bila tersedia. Mengikuti urutan/enabled provider dan fallback.
 
 Integrasi tidak membuat akun, kontribusi, vote atau mengubah katalog. Tidak menjamin lagu cocok atau timing kata tersedia. Request pencarian mengirim ID video ke server LiMusic. Jangan log teks lirik penuh. Lihat [[03 - Lirik]] dan [[11 - Privasi]].
+
+## Alur diagnosis LiMusic
+
+1. Periksa video ID yang dipakai player dan pastikan formatnya valid.
+2. Pastikan LiMusic enabled dan urutannya di sumber lirik.
+3. Bedakan timeout/network error, respons tak valid, tidak ada hasil, dan hasil valid tanpa word timing.
+4. Periksa fallback provider dan apakah provider berikutnya memang enabled.
+5. Bandingkan waktu baris/kata dengan playback dan offset; jangan simpulkan sinkronisasi buruk hanya dari teks yang ditemukan.
+
+Perubahan endpoint/kontrak harus diperiksa terhadap implementasi dan layanan aktual. Batas timeout/ukuran adalah perlindungan parsing, bukan jaminan endpoint selalu sehat. Hasil eksternal harus ditampilkan sebagai data sumber dan tidak dianggap telah diverifikasi oleh Versa.

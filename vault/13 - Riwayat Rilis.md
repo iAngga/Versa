@@ -10,3 +10,9 @@
 | 2.1.3 | 6 | Provider LiMusic baca saja, `Versa-2.1.3.apk`. |
 
 [GitHub Release v2.1.3](https://github.com/rendiataya/Versa/releases/tag/v2.1.3). Status latest, bukan prerelease. Perbarui tabel hanya setelah rilis nyata; detail versi ada di `docs/release/vX.Y.Z/NOTES.md` dan commit.
+
+## Cara membaca nomor versi
+
+Tag GitHub memakai awalan `v`; `versionName` aplikasi tidak. `versionCode` bilangan Android meningkat per rilis untuk mendeteksi update. Nama aset APK harus `Versa-<versionName>.apk`. Pastikan ketiganya konsisten sebelum memublikasikan. Untuk versi yang belum rilis, jangan mencatat sebagai latest.
+
+Riwayat ini ringkasan tingkat fitur, bukan daftar lengkap setiap commit. Gunakan notes per versi untuk detail perubahan, migrasi, dan known issues.
