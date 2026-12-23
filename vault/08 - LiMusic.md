@@ -15,3 +15,9 @@ Integrasi tidak membuat akun, kontribusi, vote atau mengubah katalog. Tidak menj
 5. Bandingkan waktu baris/kata dengan playback dan offset; jangan simpulkan sinkronisasi buruk hanya dari teks yang ditemukan.
 
 Perubahan endpoint/kontrak harus diperiksa terhadap implementasi dan layanan aktual. Batas timeout/ukuran adalah perlindungan parsing, bukan jaminan endpoint selalu sehat. Hasil eksternal harus ditampilkan sebagai data sumber dan tidak dianggap telah diverifikasi oleh Versa.
+
+## Request dan hasil LiMusic (source lokal)
+
+Adapter mengirim `GET /v1/lyrics/{videoId}`, `Accept: application/json`, user agent aplikasi, query `title`, `artist`, dan `duration` dalam detik bila durasi positif. ID harus cocok `^[A-Za-z0-9_-]{11}$`; timeout konstan 2000ms; pembacaan body dibatasi 2 MiB. JSON mengabaikan key yang tidak dikenal. Respons instrumental atau daftar line kosong diperlakukan sebagai no-result. Source ID dan hingga lima author dibawa ke metadata MLX. Start/end/word/agent/bg/translation/romanization dipetakan jika tersedia.
+
+Hal ini menjelaskan implementasi checkout, bukan jaminan schema service selamanya. Provider mengembalikan null untuk beberapa kondisi gagal/no-result; repository menentukan timeout umum, cache, fallback dan cara menampilkan error.

@@ -17,3 +17,7 @@ Checklist: compile target Android relevan; cek lirik saat ganti lagu/seek/offset
 | UI | ukuran layar, teks Indonesia, kontras, loading/error/empty, navigasi kembali |
 
 Ini checklist dokumentasi, bukan klaim bahwa pengujian di atas telah dilakukan. Simpan bukti versi perangkat, build, langkah dan hasil bila suatu pemeriksaan benar-benar dijalankan.
+
+## Test source sets
+
+Repo mempunyai direktori test untuk common (`shared/src/commonTest`), Android (`androidTest`/instrumentation dan Android host test), desktop, serta iOS; Gradle scripts juga membuat beberapa fixture/schema untuk pengujian. Keberadaan test tidak berarti semuanya dijalankan di task build release. Saat user meminta verifikasi, pilih task yang spesifik dan laporkan tepat target/hasilnya.

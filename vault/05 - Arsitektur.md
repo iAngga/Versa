@@ -15,3 +15,22 @@ UI mengamati state dari viewmodel dan mengirim intent/aksi; viewmodel mengatur a
 Perubahan player harus mempertimbangkan service playback dan notifikasi/widget, bukan UI saja. Perubahan provider harus mencakup parser, model, daftar sumber/preferensi, fallback, dan UI sumber. Perubahan preference perlu nilai default aman dan kompatibilitas data pengguna. Perubahan database perlu migration path. Perubahan ikon perlu mapping `MetrolistIconsFilled/Outlined/Rounded` yang sesuai.
 
 Repositori masih membawa kode upstream dan banyak internal `com.metrolist.*`; cari implementasi aktual melalui [[15 - Peta Source]]. Hindari asumsi bahwa semua folder lama masih dipakai oleh Versa.
+
+## Stack
+
+README dan build scripts menunjukkan Kotlin, Jetpack Compose, Compose Multiplatform, Media3/ExoPlayer, Room, Koin, Kotlin Serialization, coroutines, Gradle/KSP. Exact dependency versions berada di `gradle/libs.versions.toml` dan perubahan harus mengikuti catalog (hindari hard-coded version yang menduplikasi). Kode common dipakai shared UI/domain; Android source set menyediakan OS-specific media, file, lifecycle dan share. `expect/actual` digunakan untuk operasi yang tidak bisa dilakukan common (contoh inflater KRC di platform).
+
+## Alur dependency konseptual
+
+```mermaid
+flowchart TD
+  UI[Compose UI: Android host + shared UI] --> VM[ViewModels / state]
+  VM --> REPO[Repository dan use cases]
+  REPO --> DB[Room DAO / local storage]
+  REPO --> API[YouTube, lirik, import dan layanan eksternal]
+  VM --> PLAY[Playback state/controller]
+  PLAY --> SERVICE[Android playback service dan OS media]
+  PLAY --> BRIDGE[Shared state bridge: Lyric Orbit, widgets, integrations]
+```
+
+Diagram menggambarkan batas tanggung jawab, bukan satu call graph untuk semua halaman. Ada modul yang masih memakai dependency upstream langsung; ikuti call sites konkret.

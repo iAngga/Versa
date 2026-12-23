@@ -1,17 +1,28 @@
 # Versa Vault
 
-Vault Markdown/Obsidian untuk dokumentasi Versa. Mulai di [[00 - Beranda]]. Source repo tetap rujukan utama jika isi catatan berbeda. Jangan taruh credential, token, signing key, atau data pribadi di sini.
+Vault Markdown/Obsidian yang mendokumentasikan Versa untuk pengguna dan AI/developer penerus. Mulai dari [[00 - Beranda]]; untuk handoff AI langsung baca [[16 - Handoff AI]].
 
-## Peta
-[[00 - Beranda]] · [[01 - Produk]] · [[02 - Fitur]] · [[03 - Lirik]] · [[04 - Desain]] · [[05 - Arsitektur]] · [[06 - Android]] · [[07 - Data]] · [[08 - LiMusic]] · [[09 - Integrasi]] · [[10 - Build dan Rilis]] · [[11 - Privasi]] · [[12 - Kualitas]] · [[13 - Riwayat Rilis]] · [[14 - Gap dan Roadmap]] · [[15 - Peta Source]]
+## Indeks
 
-Status rilis tercatat sampai v2.1.3. Perbarui vault bersama perubahan besar.
+### Produk dan penggunaan
+[[01 - Produk]] · [[02 - Fitur]] · [[03 - Lirik]] · [[04 - Desain]] · [[27 - Panduan Pengguna]] · [[26 - Pemecahan Masalah]]
 
-## Cara menggunakan vault
+### Engineering
+[[05 - Arsitektur]] · [[06 - Android]] · [[07 - Data]] · [[15 - Peta Source]] · [[17 - Domain Fitur]] · [[18 - Playback dan Audio]] · [[19 - Lirik Provider]] · [[20 - Data dan Preferensi]] · [[21 - Impor Backup dan Share]] · [[22 - Layanan Eksternal]] · [[23 - UI Android]]
 
-Vault ini sengaja berbentuk Markdown biasa sehingga bisa dibaca di GitHub, editor teks, maupun Obsidian. Buka folder `vault/` sebagai vault. Catatan memakai wikilink `[[00 - Beranda]]`; halaman awal dan peta di README membantu navigasi. Jangan mengubah nama catatan tanpa memperbarui tautan. Untuk menambah topik baru, sertakan tujuan, lokasi implementasi, alur data, perilaku error, batasan, dan tautan ke catatan terkait.
+### Operasional
+[[08 - LiMusic]] · [[09 - Integrasi]] · [[10 - Build dan Rilis]] · [[11 - Privasi]] · [[12 - Kualitas]] · [[13 - Riwayat Rilis]] · [[14 - Gap dan Roadmap]] · [[24 - Build Release]] · [[25 - Glosarium]] · [[16 - Handoff AI]]
 
-## Batas informasi
+## Cara membuka
 
-Dokumentasi ini bukan pengganti kode atau kebijakan privasi publik. Detail dinamis seperti endpoint, perilaku provider, dependency, dan status rilis perlu ditinjau dari implementasi sebelum dipakai untuk keputusan. Rahasia tidak boleh didokumentasikan.
+Buka folder `vault/` di Obsidian atau baca Markdown langsung di editor/GitHub. Catatan terhubung melalui wikilink dengan nama catatan. Jangan mengganti nama file tanpa memperbarui links.
+
+## Hierarki kebenaran
+
+1. Source code dan build config repo untuk perilaku saat ini.
+2. `AGENTS.md` untuk aturan kerja owner.
+3. README dan `docs/release/vX.Y.Z/NOTES.md` untuk deskripsi publik dan klaim rilis.
+4. Vault ini sebagai peta penjelas/handoff; bila berbeda dari tiga di atas, perbaiki vault.
+
+Versi release yang tercatat adalah v2.1.3. Status runtime provider/layanan dan seluruh device behavior tidak dapat dipastikan hanya dari pembacaan source. Jangan menyimpan rahasia, credential, token, keystore, dump akun atau lirik penuh di vault.
 
